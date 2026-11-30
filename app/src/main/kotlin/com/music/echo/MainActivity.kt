@@ -415,6 +415,16 @@ class MainActivity : ComponentActivity() {
       setAppLocale(this, locale)
     }
 
+    // SHOR MUSIC: AMOLED (pure black) is the only theme.
+    lifecycleScope.launch {
+      dataStore.edit { preferences ->
+        preferences[DarkModeKey] = DarkMode.ON.name
+        preferences[PureBlackKey] = true
+        preferences[echo.music.iad1tya.constants.PureBlackMiniPlayerKey] = true
+        preferences[echo.music.iad1tya.constants.IsMonochromeThemeKey] = false
+      }
+    }
+
     if (java.io.File(filesDir, "clear_export_state").exists()) {
       lifecycleScope.launch {
         dataStore.edit { preferences ->
@@ -702,7 +712,7 @@ class MainActivity : ComponentActivity() {
       }
     }
 
-    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
+    val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.ON)
     val isSystemInDarkTheme = isSystemInDarkTheme()
     val useDarkTheme =
       remember(darkTheme, isSystemInDarkTheme) {
@@ -711,7 +721,7 @@ class MainActivity : ComponentActivity() {
 
     LaunchedEffect(useDarkTheme) { setSystemBarAppearance(useDarkTheme) }
 
-    val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+    val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = true)
     val pureBlack = remember(pureBlackEnabled, useDarkTheme) { pureBlackEnabled && useDarkTheme }
     val isMonochrome by rememberPreference(IsMonochromeThemeKey, defaultValue = false)
 

@@ -1150,16 +1150,6 @@ fun AppearanceSettings(
 
           add(
             Material3SettingsItem(
-              isHighlighted = (highlightKey == stringResource(R.string.theme)),
-              icon = painterResource(R.drawable.palette),
-              title = { Text(stringResource(R.string.theme)) },
-              description = { Text(stringResource(R.string.theme_desc)) },
-              onClick = { navController.navigate("settings/appearance/theme") },
-            ),
-          )
-
-          add(
-            Material3SettingsItem(
               isHighlighted = (highlightKey == stringResource(R.string.album_art_theme_recoloring)),
               icon = painterResource(R.drawable.palette),
               title = { Text(stringResource(R.string.album_art_theme_recoloring)) },
