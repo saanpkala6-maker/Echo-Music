@@ -318,6 +318,8 @@ fun BottomSheetPlayer(
     rememberPreference(echo.music.iad1tya.constants.ShowCodecOnPlayerKey, false)
   val hidePlayerSlider by
     rememberPreference(echo.music.iad1tya.constants.HidePlayerSliderKey, false)
+  val (showRemainingTime, onShowRemainingTimeChange) =
+    rememberPreference(echo.music.iad1tya.constants.PlayerRemainingTimeKey, true)
   val (hidePlayerThumbnail, onHidePlayerThumbnailChange) =
     rememberPreference(HidePlayerThumbnailKey, false)
   val showSeekButtons by rememberPreference(echo.music.iad1tya.constants.ShowSeekButtonsKey, false)
@@ -2793,13 +2795,27 @@ fun BottomSheetPlayer(
         }
 
         Text(
-          text = if (duration != C.TIME_UNSET) makeTimeString(duration) else "",
+          text =
+            if (duration != C.TIME_UNSET) {
+              if (showRemainingTime) {
+                val remainingMs =
+                  (duration - (sliderPosition ?: effectivePosition)).coerceAtLeast(0)
+                "-" + makeTimeString(remainingMs)
+              } else {
+                makeTimeString(duration)
+              }
+            } else {
+              ""
+            },
           style = MaterialTheme.typography.labelMedium,
           color = TextBackgroundColor,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           textAlign = TextAlign.End,
-          modifier = Modifier.weight(1f),
+          modifier =
+            Modifier
+              .weight(1f)
+              .clickable { onShowRemainingTimeChange(!showRemainingTime) },
         )
       }
 
