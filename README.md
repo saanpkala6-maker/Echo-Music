@@ -18,7 +18,13 @@ It is a modified fork of Echo Music (see [Credits & Original Project](#credits--
 
 ## Screenshots
 
-_Screenshots coming soon. The current ones will be added after the new branding is captured._
+<table>
+  <tr>
+    <td align="center"><b>Home</b><br><img src="docs/screenshots/home.jpg" alt="Home" width="220"/></td>
+    <td align="center"><b>Search</b><br><img src="docs/screenshots/search.jpg" alt="Search" width="220"/></td>
+    <td align="center"><b>Player</b><br><img src="docs/screenshots/player.jpg" alt="Player" width="220"/></td>
+  </tr>
+</table>
 
 ## Installation
 
