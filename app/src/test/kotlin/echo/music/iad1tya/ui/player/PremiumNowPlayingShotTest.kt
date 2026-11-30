@@ -10,7 +10,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.media3.common.Player
 import java.io.File
@@ -25,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h891dp-xxhdpi", sdk = [34])
 class PremiumNowPlayingShotTest {
-  @get:Rule val rule = createComposeRule()
+  @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
 
   private fun shot(name: String, sleep: Boolean, playing: Boolean, shuffle: Boolean, repeat: Int) {
     rule.setContent {
@@ -70,7 +71,17 @@ class PremiumNowPlayingShotTest {
         }
       }
     }
-    val bmp = rule.onRoot().captureToImage().asAndroidBitmap()
+    rule.waitForIdle()
+    val view = rule.activity.window.decorView
+    val w = 1080
+    val h = 2340
+    view.measure(
+      android.view.View.MeasureSpec.makeMeasureSpec(w, android.view.View.MeasureSpec.EXACTLY),
+      android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.EXACTLY),
+    )
+    view.layout(0, 0, w, h)
+    val bmp = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+    view.draw(android.graphics.Canvas(bmp))
     val dir = File("build/shots").apply { mkdirs() }
     File(dir, "$name.png").outputStream().use {
       bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
