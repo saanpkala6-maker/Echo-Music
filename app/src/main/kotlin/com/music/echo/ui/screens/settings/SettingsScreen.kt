@@ -44,6 +44,24 @@ import echo.music.iad1tya.ui.component.Material3SettingsItem
 import echo.music.iad1tya.ui.screens.Screens
 import echo.music.iad1tya.ui.utils.backToMain
 
+/** SHOR: extra/AI settings entries are hidden (code kept). Flip to true to bring them back. */
+internal const val SHOW_EXTRA_SETTINGS = false
+
+internal val HIDDEN_SETTING_ROUTES =
+  listOf(
+    "settings/ai",
+    "settings/echo_connect",
+    "settings/listening_summary",
+    "wrapped",
+    "settings/discord",
+    "settings/lastfm",
+    "settings/jellyfin",
+    "settings/navidrome",
+    "settings/equalizer",
+    "settings/integrations/listen_together",
+    "listen_together",
+  )
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -149,6 +167,7 @@ fun SettingsScreen(
       }
 
       if (
+        SHOW_EXTRA_SETTINGS &&
         "echo connect".contains(searchLower) ||
           "sync".contains(searchLower) ||
           "desktop".contains(searchLower)
@@ -165,6 +184,7 @@ fun SettingsScreen(
       }
 
       if (
+        SHOW_EXTRA_SETTINGS &&
         aiLyricsText.lowercase().contains(searchLower) ||
           aiLyricsDesc.lowercase().contains(searchLower)
       ) {
@@ -188,7 +208,7 @@ fun SettingsScreen(
         )
       }
 
-      if ("listening summary".contains(searchLower)) {
+      if (SHOW_EXTRA_SETTINGS && "listening summary".contains(searchLower)) {
         add(
           Material3SettingsItem(
             icon = painterResource(echo.music.iad1tya.R.drawable.history),
@@ -202,6 +222,7 @@ fun SettingsScreen(
       }
 
       if (
+        SHOW_EXTRA_SETTINGS &&
         "echo wrapped".contains(searchLower) ||
           "wrapped".contains(searchLower) ||
           "replay".contains(searchLower)
@@ -260,6 +281,7 @@ fun SettingsScreen(
         )
       }
       if (
+        SHOW_EXTRA_SETTINGS &&
         listenTogetherText.lowercase().contains(searchLower) ||
           listenTogetherDesc.lowercase().contains(searchLower)
       ) {
@@ -411,6 +433,7 @@ fun SettingsScreen(
 
         val matchedSubSettings =
           subSettings
+            .filter { st -> SHOW_EXTRA_SETTINGS || HIDDEN_SETTING_ROUTES.none { st.route.startsWith(it) } }
             .filter {
               it.title.lowercase().contains(searchLower) ||
                 (it.description?.lowercase()?.contains(searchLower) == true)
@@ -457,11 +480,11 @@ fun SettingsScreen(
       Spacer(modifier = Modifier.height(16.dp))
 
       // Let's just create groups manually using itemsList which preserves order
-      val accountGroup = itemsList.take(3) // Account, Echo Connect, AI
-      val listeningSummaryGroup = itemsList.drop(3).take(2) // Listening Summary, Echo Wrapped
-      val playerGroup = itemsList.drop(5).take(4) // Appearance, Player, Music Flow, Listen Together
-      val dataGroup = itemsList.drop(9).take(4) // Content, Privacy, Storage, Backup
-      val systemGroup = itemsList.drop(13) // Update, Links, About
+      val accountGroup = itemsList.take(1) // Account
+      val listeningSummaryGroup = emptyList<Material3SettingsItem>()
+      val playerGroup = itemsList.drop(1).take(3) // Appearance, Player, Music Flow
+      val dataGroup = itemsList.drop(4).take(4) // Content, Privacy, Storage, Backup
+      val systemGroup = itemsList.drop(8) // Update, Links, About
 
       if (accountGroup.isNotEmpty()) {
         Material3SettingsGroup(scrollState = scrollState, items = accountGroup)
