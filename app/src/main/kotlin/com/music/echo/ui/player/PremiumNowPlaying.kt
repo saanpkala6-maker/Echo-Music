@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -81,9 +82,9 @@ fun PremiumNowPlaying(
   val safeDuration = if (durationMs > 0L) durationMs else 0L
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
-    modifier = modifier.fillMaxWidth().padding(horizontal = 28.dp),
+    modifier = modifier.statusBarsPadding().fillMaxWidth().padding(horizontal = 28.dp),
   ) {
-    Spacer(Modifier.height(72.dp))
+    Spacer(Modifier.height(76.dp))
 
     // Artwork
     Box(
@@ -158,16 +159,9 @@ fun PremiumNowPlaying(
 
     Row(
       modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
+      horizontalArrangement = Arrangement.SpaceEvenly,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      IconButton(onClick = onShuffle) {
-        Icon(
-          painter = painterResource(if (shuffleEnabled) R.drawable.shuffle_on else R.drawable.shuffle),
-          contentDescription = null,
-          tint = if (shuffleEnabled) accentColor else dim,
-        )
-      }
       IconButton(onClick = onPrevious, enabled = canSkipPrevious, modifier = Modifier.size(56.dp)) {
         Icon(
           painter = painterResource(R.drawable.skip_previous),
@@ -200,76 +194,8 @@ fun PremiumNowPlaying(
           modifier = Modifier.size(36.dp),
         )
       }
-      IconButton(onClick = onRepeat) {
-        Icon(
-          painter =
-            painterResource(
-              when (repeatMode) {
-                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one_on
-                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                else -> R.drawable.repeat
-              },
-            ),
-          contentDescription = null,
-          tint = if (repeatMode == Player.REPEAT_MODE_OFF) dim else accentColor,
-        )
-      }
     }
 
     Spacer(Modifier.height(16.dp))
-
-    Row(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      PremiumChip(
-        iconRes = R.drawable.bedtime,
-        label = if (sleepTimerActive) sleepTimerLabel else "Sleep",
-        active = sleepTimerActive,
-        textColor = textColor,
-        accentColor = accentColor,
-        onClick = onSleepTimer,
-      )
-      PremiumChip(
-        iconRes = R.drawable.lyrics,
-        label = "Lyrics",
-        active = false,
-        textColor = textColor,
-        accentColor = accentColor,
-        onClick = onLyrics,
-      )
-    }
-    Spacer(Modifier.height(16.dp))
   }
 }
-
-@Composable
-private fun PremiumChip(
-  iconRes: Int,
-  label: String,
-  active: Boolean,
-  textColor: Color,
-  accentColor: Color,
-  onClick: () -> Unit,
-) {
-  val bg = if (active) accentColor.copy(alpha = 0.22f) else textColor.copy(alpha = 0.1f)
-  Row(
-    verticalAlignment = Alignment.CenterVertically,
-    modifier =
-      Modifier.clip(RoundedCornerShape(50)).background(bg).clickable(onClick = onClick).padding(
-        horizontal = 16.dp,
-        vertical = 10.dp,
-      ),
-  ) {
-    Icon(
-      painter = painterResource(iconRes),
-      contentDescription = null,
-      tint = if (active) accentColor else textColor.copy(alpha = 0.85f),
-      modifier = Modifier.size(18.dp),
-    )
-    Spacer(Modifier.size(8.dp))
-    Text(label, color = textColor.copy(alpha = 0.9f), fontSize = 13.sp)
-  }
-}
-
