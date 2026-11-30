@@ -76,6 +76,7 @@ fun PremiumNowPlaying(
   onSleepTimer: () -> Unit,
   onLyrics: () -> Unit,
   modifier: Modifier = Modifier,
+  artworkContent: (@Composable () -> Unit)? = null,
 ) {
   val dim = textColor.copy(alpha = 0.65f)
   val safeDuration = if (durationMs > 0L) durationMs else 0L
@@ -95,12 +96,16 @@ fun PremiumNowPlaying(
           .clip(RoundedCornerShape(28.dp))
           .background(textColor.copy(alpha = 0.08f)),
     ) {
-      AsyncImage(
-        model = thumbnailUrl,
-        contentDescription = null,
-        contentScale = ContentScale.Crop,
-        modifier = Modifier.fillMaxSize(),
-      )
+      if (artworkContent != null) {
+        artworkContent()
+      } else {
+        AsyncImage(
+          model = thumbnailUrl,
+          contentDescription = null,
+          contentScale = ContentScale.Crop,
+          modifier = Modifier.fillMaxSize(),
+        )
+      }
     }
 
     Spacer(Modifier.height(28.dp))

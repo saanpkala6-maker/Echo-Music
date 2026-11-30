@@ -363,4 +363,6 @@ dependencies {
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)
   testImplementation(libs.robolectric)
+  testImplementation("androidx.compose.ui:ui-test-junit4:1.10.2")
+  debugImplementation("androidx.compose.ui:ui-test-manifest:1.10.2")
 }
