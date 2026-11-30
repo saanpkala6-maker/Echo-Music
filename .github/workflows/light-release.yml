@@ -1,0 +1,46 @@
+name: Light Release APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: recursive
+
+    - uses: actions/setup-java@v6
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Setup Android NDK
+      run: |
+        yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+        $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --install "ndk;28.2.13676358" || true
+
+    - name: Generate throwaway signing key
+      run: |
+        keytool -genkeypair -keystore keystore.jks -storepass lightpass123 \
+          -alias lightkey -keypass lightpass123 -dname "CN=Light Echo,O=Personal,C=IN" \
+          -keyalg RSA -keysize 2048 -validity 10000
+
+    - name: Build arm64 release APK (R8 + resource shrink)
+      env:
+        STORE_PASSWORD: lightpass123
+        KEY_ALIAS: lightkey
+        KEY_PASSWORD: lightpass123
+      run: |
+        chmod +x gradlew
+        ./gradlew assembleArm64FossRelease --no-daemon
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: Echo-Music-Light-arm64
+        path: app/build/outputs/apk/**/*.apk
