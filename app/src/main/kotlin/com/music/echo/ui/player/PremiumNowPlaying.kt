@@ -111,7 +111,7 @@ fun PremiumNowPlaying(
       }
     }
 
-    Spacer(Modifier.height(18.dp))
+    Spacer(Modifier.height(30.dp))
 
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Column(modifier = Modifier.weight(1f)) {
@@ -243,44 +243,33 @@ fun PremiumNowPlaying(
               },
             ),
           contentDescription = null,
-          tint = if (repeatMode == Player.REPEAT_MODE_OFF) dim else accentColor,
+          tint = if (repeatMode == Player.REPEAT_MODE_OFF) textColor.copy(alpha = 0.85f) else accentColor,
         )
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+          Modifier.clip(RoundedCornerShape(50))
+            .background(textColor.copy(alpha = 0.16f))
+            .clickable(onClick = onLyrics)
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+      ) {
+        Icon(
+          painter = painterResource(R.drawable.lyrics),
+          contentDescription = null,
+          tint = textColor,
+          modifier = Modifier.size(18.dp),
+        )
+        Spacer(Modifier.size(8.dp))
+        Text("Lyrics", color = textColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
       }
       IconButton(onClick = onShare) {
         Icon(
           painter = painterResource(R.drawable.share),
           contentDescription = null,
-          tint = dim,
+          tint = textColor.copy(alpha = 0.85f),
         )
       }
-    }
-
-    Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier =
-        Modifier.fillMaxWidth()
-          .clip(RoundedCornerShape(18.dp))
-          .background(textColor.copy(alpha = 0.12f))
-          .clickable(onClick = onLyrics)
-          .padding(horizontal = 18.dp, vertical = 14.dp),
-    ) {
-      Icon(
-        painter = painterResource(R.drawable.lyrics),
-        contentDescription = null,
-        tint = textColor,
-        modifier = Modifier.size(22.dp),
-      )
-      Spacer(Modifier.size(12.dp))
-      Column(modifier = Modifier.weight(1f)) {
-        Text("Lyrics", color = textColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        Text("Tap to open synced lyrics", color = dim, fontSize = 12.sp)
-      }
-      Icon(
-        painter = painterResource(R.drawable.arrow_forward),
-        contentDescription = null,
-        tint = dim,
-        modifier = Modifier.size(20.dp),
-      )
     }
     Spacer(Modifier.height(8.dp))
   }

@@ -1273,7 +1273,8 @@ class MainActivity : ComponentActivity() {
             liquidGlassNavBarEnabled,
           ) {
             GlassEffectConfig(
-              globalEnabled = liquidGlassGlobalEnabled,
+              // SHOR: liquid glass is on for the mini player only; player and nav bar stay solid.
+              globalEnabled = true,
               vibrancy = liquidGlassVibrancy,
               blurRadius = liquidGlassBlurRadius,
               lensHeight = liquidGlassLensHeight,
@@ -1287,9 +1288,9 @@ class MainActivity : ComponentActivity() {
               textColor =
                 if (liquidGlassTextColorInt == 0) Color.Unspecified
                 else Color(liquidGlassTextColorInt),
-              playerEnabled = liquidGlassPlayerEnabled,
-              miniPlayerEnabled = liquidGlassMiniPlayerEnabled,
-              navBarEnabled = liquidGlassNavBarEnabled,
+              playerEnabled = false,
+              miniPlayerEnabled = true,
+              navBarEnabled = false,
             )
           }
 
