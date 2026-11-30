@@ -107,6 +107,7 @@ import echo.music.iad1tya.ui.component.Material3MenuItemData
 import echo.music.iad1tya.ui.component.NewAction
 import echo.music.iad1tya.ui.component.NewActionGrid
 import echo.music.iad1tya.utils.PodcastProgress
+import echo.music.iad1tya.utils.isLocalMediaId
 import echo.music.iad1tya.utils.rememberPreference
 import kotlin.math.log2
 import kotlin.math.pow
@@ -128,6 +129,9 @@ fun PlayerMenu(
   val context = LocalContext.current
   val database = LocalDatabase.current
   val playerConnection = LocalPlayerConnection.current ?: return
+  val (musicFlowOn) =
+    rememberPreference(echo.music.iad1tya.constants.MusicFlowEnabledKey, defaultValue = true)
+  val isLocalMediaItem = mediaMetadata.id.isLocalMediaId()
 
   val audioManager = remember {
     context.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
@@ -505,6 +509,44 @@ fun PlayerMenu(
       Material3MenuGroup(
         items =
           buildList {
+            if (!isLocalMediaItem) {
+              add(
+                Material3MenuItemData(
+                  title = { Text(text = "Video") },
+                  icon = {
+                    Icon(
+                      painter = painterResource(R.drawable.slow_motion_video),
+                      contentDescription = null,
+                      modifier = Modifier.size(24.dp),
+                    )
+                  },
+                  onClick = {
+                    navController.navigate("podcast_video") { launchSingleTop = true }
+                    playerBottomSheetState.collapseSoft()
+                    onDismiss()
+                  },
+                ),
+              )
+            }
+            if (musicFlowOn && !isEpisode) {
+              add(
+                Material3MenuItemData(
+                  title = { Text(text = stringResource(R.string.music_flow)) },
+                  icon = {
+                    Icon(
+                      painter = painterResource(R.drawable.radio),
+                      contentDescription = null,
+                      modifier = Modifier.size(24.dp),
+                    )
+                  },
+                  onClick = {
+                    navController.navigate("music_flow") { launchSingleTop = true }
+                    playerBottomSheetState.collapseSoft()
+                    onDismiss()
+                  },
+                ),
+              )
+            }
             if (artists.isNotEmpty()) {
               add(
                 Material3MenuItemData(

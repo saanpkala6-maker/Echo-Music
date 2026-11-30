@@ -165,7 +165,7 @@ constructor(
         createCompactGlowRemoteViews(
           title,
           artist,
-          roundedAlbumArt,
+          albumArt?.let { getRoundedCornerBitmap(it, 56f) },
           isPlaying,
           accentColor,
         )
@@ -1131,7 +1131,7 @@ constructor(
 
     views.setImageViewBitmap(
       R.id.widget_album_art,
-      roundedAlbumArt ?: getRoundedDefaultIcon(36f),
+      roundedAlbumArt ?: getRoundedDefaultIcon(56f),
     )
 
     val playIcon =
