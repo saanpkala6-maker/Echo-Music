@@ -312,7 +312,7 @@ fun BottomSheetPlayer(
   val playerConnection = LocalPlayerConnection.current ?: return
 
   val (premiumNowPlaying, _) =
-    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, true)
+    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, false)
   val (useNewPlayerDesign, onUseNewPlayerDesignChange) =
     rememberPreference(UseNewPlayerDesignKey, defaultValue = true)
   val (musicFlowEnabled) = rememberPreference(MusicFlowEnabledKey, defaultValue = true)

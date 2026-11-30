@@ -109,7 +109,7 @@ constructor(
           } catch (e: Exception) {
             null
           })
-          .toEnum(QuickPicks.QUICK_PICKS)
+          .toEnum(QuickPicks.LAST_LISTEN)
       }
       .distinctUntilChanged()
 

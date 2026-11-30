@@ -251,7 +251,7 @@ fun ContentSettings(
     )
   val (lengthTop, onLengthTopChange) = rememberPreference(key = TopSize, defaultValue = "50")
   val (quickPicks, onQuickPicksChange) =
-    rememberEnumPreference(key = QuickPicksKey, defaultValue = QuickPicks.QUICK_PICKS)
+    rememberEnumPreference(key = QuickPicksKey, defaultValue = QuickPicks.LAST_LISTEN)
   val (showHomeHeroCarousel, onShowHomeHeroCarouselChange) =
     rememberPreference(key = ShowHomeHeroCarouselKey, defaultValue = true)
   val (showHomeCommunity, onShowHomeCommunityChange) =
