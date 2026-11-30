@@ -273,4 +273,3 @@ private fun PremiumChip(
   }
 }
 
-private fun Modifier.fillMaxSize(): Modifier = this.fillMaxWidth().aspectRatio(1f)
