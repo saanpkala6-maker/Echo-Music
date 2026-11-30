@@ -78,8 +78,12 @@ class PremiumNowPlayingShotTest {
   }
 
   @Test
-  fun shots() {
+  fun playing() {
     shot("now_playing_playing", sleep = false, playing = true, shuffle = false, repeat = Player.REPEAT_MODE_OFF)
+  }
+
+  @Test
+  fun pausedSleep() {
     shot("now_playing_paused_sleep", sleep = true, playing = false, shuffle = true, repeat = Player.REPEAT_MODE_ALL)
   }
 }
