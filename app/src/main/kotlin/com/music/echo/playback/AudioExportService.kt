@@ -14,8 +14,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.datastore.preferences.core.edit
 import androidx.documentfile.provider.DocumentFile
-import com.arthenica.ffmpegkit.FFmpegKit
-import com.arthenica.ffmpegkit.ReturnCode
 import com.music.innertube.YouTube
 import echo.music.iad1tya.R
 import echo.music.iad1tya.constants.AudioQuality
@@ -244,31 +242,8 @@ class AudioExportService : Service() {
     year: Int?,
     artworkFile: File?,
   ) {
-    val args =
-      buildFfmpegArguments(
-        inputPath = sourceFile.absolutePath,
-        outputPath = outputFile.absolutePath,
-        title = songTitle,
-        artist = songArtist,
-        album = songAlbum,
-        year = year,
-        coverPath = artworkFile?.absolutePath,
-      )
-    suspendCancellableCoroutine<Unit> { continuation ->
-      val session =
-        FFmpegKit.executeWithArgumentsAsync(args) { completed ->
-          if (!continuation.isActive) return@executeWithArgumentsAsync
-          val returnCode = completed.returnCode
-          if (returnCode != null && ReturnCode.isSuccess(returnCode) && outputFile.length() > 0L) {
-            continuation.resume(Unit)
-          } else {
-            continuation.resumeWithException(
-              IllegalStateException("FFmpeg export failed: ${completed.output}"),
-            )
-          }
-        }
-      continuation.invokeOnCancellation { FFmpegKit.cancel(session.sessionId) }
-    }
+    // SHOR MUSIC: FFmpeg removed to keep the app small, MP3 conversion is unavailable.
+    throw UnsupportedOperationException("MP3 export is not available in this build")
   }
 
   private suspend fun writeOutputFile(
