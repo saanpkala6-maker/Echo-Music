@@ -1,9 +1,9 @@
-name: Light Release APK
+name: SHOR Light Release APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "light-release" ]
+    branches: [ "shor-phase1" ]
 
 permissions:
   contents: read
@@ -44,5 +44,5 @@ jobs:
 
     - uses: actions/upload-artifact@v7
       with:
-        name: Echo-Music-Light-arm64
+        name: SHOR-MUSIC-arm64
         path: app/build/outputs/apk/**/*.apk
