@@ -88,7 +88,7 @@ fun PremiumNowPlaying(
     horizontalAlignment = Alignment.CenterHorizontally,
     modifier = modifier.statusBarsPadding().fillMaxWidth().padding(horizontal = 24.dp),
   ) {
-    Spacer(Modifier.height(76.dp))
+    Spacer(Modifier.height(24.dp))
 
     Box(
       modifier =

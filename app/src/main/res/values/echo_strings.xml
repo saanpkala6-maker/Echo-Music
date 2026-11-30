@@ -608,7 +608,7 @@
     <string name="widget_device_name">Echo Stream (4×2)</string>
     <string name="widget_device_desc">Modern card showing active playback device and audio output</string>
     <string name="widget_square_name">Echo Compact (2×2)</string>
-    <string name="widget_square_desc">Minimal square player with vibrant glowing controls</string>
+    <string name="widget_square_desc">Apple Music style square player with full artwork</string>
     <string name="widget_showcase_name">Echo Showcase (4×4)</string>
     <string name="widget_showcase_desc">Expanded hero card with full artwork banner and branded header</string>
     <string name="widget_slim_name">Echo Pill (4×1)</string>
