@@ -3,7 +3,7 @@ name: SHOR Light Release APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "shor-phase1" ]
+    branches: [ "shor-phase1", "shor-phase2" ]
 
 permissions:
   contents: read
