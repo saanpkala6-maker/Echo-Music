@@ -272,7 +272,7 @@ fun DiscordSettings(
   val (button2Label) =
     rememberPreference(
       key = DiscordActivityButton2LabelKey,
-      defaultValue = "Go to Echo Music",
+      defaultValue = "Go to SHOR MUSIC",
     )
   val (button2Enabled) =
     rememberPreference(
@@ -1283,7 +1283,7 @@ fun RichPresence(
   button1Enabled: Boolean = true,
   button1UrlSource: String = "songurl",
   button1CustomUrl: String = "",
-  button2Label: String = "Go to Echo Music",
+  button2Label: String = "Go to SHOR MUSIC",
   button2Enabled: Boolean = true,
   button2UrlSource: String = "custom",
   button2CustomUrl: String = "https://github.com/EchoMusicApp/Echo-Music",

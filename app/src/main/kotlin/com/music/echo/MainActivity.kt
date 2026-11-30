@@ -582,7 +582,7 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(Unit) {
       val prefs = context.dataStore.data.first()
 
-      if (getAutoUpdateCheckSetting(context)) {
+      if (false && getAutoUpdateCheckSetting(context)) {
 
         delay(2000L)
         checkForUpdate(
@@ -1200,7 +1200,7 @@ class MainActivity : ComponentActivity() {
 
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "Echo Music"
+            Screens.Home.route -> "SHOR MUSIC"
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
