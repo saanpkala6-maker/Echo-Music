@@ -4,7 +4,7 @@ SHOR MUSIC is a free, ad-free Android music app. It streams music from YouTube M
 
 It is a modified fork of Echo Music (see [Credits & Original Project](#credits--original-project)).
 
-> Current version: **0.1.1** (pre-release). arm64 Android phones only.
+> Current version: **0.2.0**. arm64 Android phones only.
 
 ## Features
 
@@ -28,8 +28,8 @@ It is a modified fork of Echo Music (see [Credits & Original Project](#credits--
 
 ## Installation
 
-1. On your Android phone, open the [v0.1.1 release page](https://github.com/saanpkala6-maker/Echo-Music/releases/tag/v0.1.1).
-2. Download **SHOR-MUSIC-arm64.apk** (direct link: [download](https://github.com/saanpkala6-maker/Echo-Music/releases/download/v0.1.1/SHOR-MUSIC-arm64.apk)).
+1. On your Android phone, open the [v0.2.0 release page](https://github.com/saanpkala6-maker/Echo-Music/releases/tag/v0.2.0).
+2. Download **SHOR-MUSIC-0.2.0-arm64.apk** (direct link: [download](https://github.com/saanpkala6-maker/Echo-Music/releases/download/v0.2.0/SHOR-MUSIC-0.2.0-arm64.apk)).
 3. Open the file and allow **Install unknown apps** for your browser or file manager when Android asks.
 4. Tap **Install**.
 
