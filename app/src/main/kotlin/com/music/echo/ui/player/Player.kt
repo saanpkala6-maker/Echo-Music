@@ -2116,31 +2116,6 @@ fun BottomSheetPlayer(
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
                   FilledIconButton(
-                    onClick = onToggleDislike,
-                    shape = middleShape,
-                    colors =
-                      IconButtonDefaults.filledIconButtonColors(
-                        containerColor =
-                          if (isDisliked)
-                            MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.85f)
-                          else textButtonColor,
-                        contentColor =
-                          if (isDisliked) MaterialTheme.colorScheme.error else iconButtonColor,
-                      ),
-                    modifier = Modifier.size(42.dp),
-                  ) {
-                    Icon(
-                      painter =
-                        painterResource(
-                          if (isDisliked) R.drawable.thumb_down_filled else R.drawable.thumb_down,
-                        ),
-                      contentDescription = "Dislike",
-                      tint = if (isDisliked) MaterialTheme.colorScheme.error else iconButtonColor,
-                      modifier = Modifier.size(22.dp),
-                    )
-                  }
-
-                  FilledIconButton(
                     onClick = playerConnection::toggleLike,
                     shape = favShape,
                     colors =
