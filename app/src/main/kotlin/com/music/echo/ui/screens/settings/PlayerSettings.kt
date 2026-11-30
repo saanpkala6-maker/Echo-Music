@@ -189,7 +189,9 @@ fun PlayerSettings(
   val (preventDuplicateTracksInQueue, onPreventDuplicateTracksInQueueChange) =
     rememberPreference(PreventDuplicateTracksInQueueKey, defaultValue = false)
   val (stopMusicOnTaskClear, onStopMusicOnTaskClearChange) =
-    rememberPreference(StopMusicOnTaskClearKey, defaultValue = true)
+    rememberPreference(StopMusicOnTaskClearKey, defaultValue = false)
+  val (premiumNowPlaying, onPremiumNowPlayingChange) =
+    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = true)
   val (lanSyncEnabled, onLanSyncEnabledChange) =
     rememberPreference(echo.music.iad1tya.constants.LanSyncEnabledKey, defaultValue = true)
   val (pauseOnMute, onPauseOnMuteChange) = rememberPreference(PauseOnMute, defaultValue = false)
@@ -1327,6 +1329,15 @@ fun PlayerSettings(
               )
             },
             onClick = { onStopMusicOnTaskClearChange(!stopMusicOnTaskClear) },
+          ),
+          Material3SettingsItem(
+            icon = painterResource(R.drawable.music_note),
+            title = { Text("Premium Now Playing") },
+            description = { Text("Large artwork, big play button, sleep timer chip") },
+            trailingContent = {
+              Switch(checked = premiumNowPlaying, onCheckedChange = onPremiumNowPlayingChange)
+            },
+            onClick = { onPremiumNowPlayingChange(!premiumNowPlaying) },
           ),
           Material3SettingsItem(
             icon = painterResource(R.drawable.cast_tv),

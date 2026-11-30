@@ -311,6 +311,8 @@ fun BottomSheetPlayer(
   val bottomSheetPageState = LocalBottomSheetPageState.current
   val playerConnection = LocalPlayerConnection.current ?: return
 
+  val (premiumNowPlaying, _) =
+    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, true)
   val (useNewPlayerDesign, onUseNewPlayerDesignChange) =
     rememberPreference(UseNewPlayerDesignKey, defaultValue = true)
   val (musicFlowEnabled) = rememberPreference(MusicFlowEnabledKey, defaultValue = true)
@@ -3544,6 +3546,73 @@ fun BottomSheetPlayer(
             val currentSliderPosition by rememberUpdatedState(sliderPosition)
             val sliderPositionProvider = remember { { currentSliderPosition } }
             val isExpandedProvider = remember(state) { { state.isExpanded } }
+            val usePremiumNowPlaying =
+              premiumNowPlaying && !isEpisode && !showInlineLyrics && mediaMetadata != null
+            if (usePremiumNowPlaying) {
+              val shuffleOn by playerConnection.shuffleModeEnabled.collectAsState()
+              val premiumTitle = mediaMetadata?.title ?: ""
+              val premiumArtist = mediaMetadata?.artists?.joinToString { it.name } ?: ""
+              PremiumNowPlaying(
+                title = premiumTitle,
+                artist = premiumArtist,
+                thumbnailUrl = mediaMetadata?.thumbnailUrl,
+                isPlaying = effectiveIsPlaying,
+                positionMs = sliderPosition ?: effectivePosition,
+                durationMs = if (duration == C.TIME_UNSET) 0L else duration,
+                shuffleEnabled = shuffleOn,
+                repeatMode = repeatMode,
+                canSkipPrevious = canSkipPrevious || isLanRemote,
+                canSkipNext = canSkipNext || isLanRemote,
+                sleepTimerActive = sleepTimerEnabled,
+                sleepTimerLabel = makeTimeString(sleepTimerTimeLeft.coerceAtLeast(0)),
+                textColor = TextBackgroundColor,
+                accentColor = textButtonColor,
+                onAccentColor = iconButtonColor,
+                onSeek = {
+                  if (!isListenTogetherGuest) {
+                    sliderPosition = it
+                  }
+                },
+                onSeekFinished = {
+                  if (!isListenTogetherGuest) {
+                    sliderPosition?.let {
+                      if (isCasting) {
+                        castHandler?.seekTo(it)
+                        lastManualSeekTime = System.currentTimeMillis()
+                      } else if (isLanRemote) {
+                        lanSync.seekRemote(it)
+                        lastManualSeekTime = System.currentTimeMillis()
+                      } else {
+                        playerConnection.player.seekTo(it)
+                      }
+                      position = it
+                    }
+                    sliderPosition = null
+                  }
+                },
+                onPlayPause = { playerConnection.togglePlayPause() },
+                onPrevious = { playerConnection.seekToPrevious() },
+                onNext = { playerConnection.seekToNext() },
+                onShuffle = { playerConnection.player.shuffleModeEnabled = !shuffleOn },
+                onRepeat = {
+                  playerConnection.player.repeatMode =
+                    when (repeatMode) {
+                      Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ALL
+                      Player.REPEAT_MODE_ALL -> Player.REPEAT_MODE_ONE
+                      else -> Player.REPEAT_MODE_OFF
+                    }
+                },
+                onSleepTimer = {
+                  if (sleepTimerEnabled) {
+                    playerConnection.service.sleepTimer.clear()
+                  } else {
+                    showSleepTimerDialog = true
+                  }
+                },
+                onLyrics = { showInlineLyrics = !showInlineLyrics },
+                modifier = Modifier.fillMaxSize(),
+              )
+            } else
             AnimatedContent(
               targetState = showInlineLyrics,
               label = "Lyrics",
@@ -3605,7 +3674,8 @@ fun BottomSheetPlayer(
             }
           }
 
-          if (showLyricsOnPlayer && !showInlineLyrics && !isEpisode) {
+          val premiumActive = premiumNowPlaying && !isEpisode && !showInlineLyrics && mediaMetadata != null
+          if (!premiumActive && showLyricsOnPlayer && !showInlineLyrics && !isEpisode) {
             PlayerSyncedLyricsView(
               mediaMetadata = mediaMetadata,
               positionProvider = { effectivePosition },
@@ -3613,9 +3683,11 @@ fun BottomSheetPlayer(
             )
           }
 
-          mediaMetadata?.let { controlsContent(it) }
+          if (!premiumActive) {
+            mediaMetadata?.let { controlsContent(it) }
+          }
 
-          Spacer(Modifier.height(if (useNewPlayerDesign) 30.dp else 8.dp))
+          Spacer(Modifier.height(if (premiumActive) 8.dp else if (useNewPlayerDesign) 30.dp else 8.dp))
         }
       }
     }

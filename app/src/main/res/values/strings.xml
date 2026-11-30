@@ -411,15 +411,15 @@
     <string name="audio_quality_low">Low</string>
     <string name="audio_quality_lossless">Lossless Music</string>
     <string name="queue">Queue</string>
-    <string name="persistent_queue">Persistent queue</string>
-    <string name="persistent_queue_desc">Restore your last queue when the app starts</string>
+    <string name="persistent_queue">Smart Resume</string>
+    <string name="persistent_queue_desc">Reopen where you left off: last song, queue and position</string>
     <string name="auto_load_more">Auto load more songs</string>
     <string name="auto_load_more_desc">Automatically add more songs when the end of the queue is reached, if possible</string>
     <string name="skip_silence">Skip silence</string>
     <string name="audio_normalization">Audio normalization</string>
     <string name="auto_skip_next_on_error">Auto skip to next song when error occurs</string>
     <string name="auto_skip_next_on_error_desc">Ensure your continuous playback experience</string>
-    <string name="stop_music_on_task_clear">Stop music on task clear</string>
+    <string name="stop_music_on_task_clear">Stop music when app is swiped away</string>
     <string name="equalizer">Equalizer</string>
 
     <string name="storage">Storage</string>
@@ -856,7 +856,7 @@
     <string name="songs_desc">Manage Songs settings</string>
     <string name="squiggly_desc">Manage Squiggly settings</string>
     <string name="standard_lyrics_blur_desc">Adjust standard lyrics blur options</string>
-    <string name="stop_music_on_task_clear_desc">Manage Stop music on task clear settings</string>
+    <string name="stop_music_on_task_clear_desc">Off: music keeps playing after you swipe the app from recents. On: playback stops.</string>
     <string name="storage_desc">Manage Storage settings</string>
     <string name="swipe_song_to_add_desc">Manage Swipe song to the left to add it to the queue or to the right to play it next settings</string>
     <string name="swipe_song_to_remove_desc">Manage Swipe song to remove it from the playlist settings</string>
