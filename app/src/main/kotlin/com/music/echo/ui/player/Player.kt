@@ -3565,6 +3565,19 @@ fun BottomSheetPlayer(
                 canSkipNext = canSkipNext || isLanRemote,
                 sleepTimerActive = sleepTimerEnabled,
                 sleepTimerLabel = makeTimeString(sleepTimerTimeLeft.coerceAtLeast(0)),
+                liked = currentSong?.song?.liked == true,
+                onToggleLike = playerConnection::toggleLike,
+                onShare = {
+                  mediaMetadata?.id?.let { sid ->
+                    val shareIntent =
+                      Intent().apply {
+                        action = Intent.ACTION_SEND
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, "https://music.youtube.com/watch?v=$sid")
+                      }
+                    context.startActivity(Intent.createChooser(shareIntent, null))
+                  }
+                },
                 textColor = TextBackgroundColor,
                 accentColor = textButtonColor,
                 onAccentColor = iconButtonColor,
@@ -3719,6 +3732,7 @@ fun BottomSheetPlayer(
         playerBackground = playerBackground,
         isEpisode = isEpisode,
         onToggleLyrics = { showInlineLyrics = !showInlineLyrics },
+        hideDuplicateControls = premiumNowPlaying && !isEpisode && !showInlineLyrics,
       )
     }
   }

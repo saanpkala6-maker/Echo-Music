@@ -173,6 +173,7 @@ fun Queue(
   playerBackground: PlayerBackgroundStyle = PlayerBackgroundStyle.DEFAULT,
   isEpisode: Boolean = false,
   onToggleLyrics: () -> Unit = {},
+  hideDuplicateControls: Boolean = false,
 ) {
   val context = LocalContext.current
   val haptic = LocalHapticFeedback.current
@@ -368,6 +369,7 @@ fun Queue(
             playerBackground = playerBackground,
           )
 
+          if (!hideDuplicateControls) {
           PlayerQueueButton(
             icon = R.drawable.bedtime,
             onClick = {
@@ -404,6 +406,8 @@ fun Queue(
             )
           }
 
+          }
+
           if (showCommentButton) {
             PlayerQueueButton(
               icon = R.drawable.chat_msg,
@@ -419,6 +423,7 @@ fun Queue(
             )
           }
 
+          if (!hideDuplicateControls) {
           val shuffleModeEnabledInside by playerConnection.shuffleModeEnabled.collectAsState()
           PlayerQueueButton(
             icon = R.drawable.shuffle,
@@ -452,6 +457,8 @@ fun Queue(
             textBackgroundColor = TextBackgroundColor,
             playerBackground = playerBackground,
           )
+
+          }
 
           Spacer(modifier = Modifier.weight(1f))
 
