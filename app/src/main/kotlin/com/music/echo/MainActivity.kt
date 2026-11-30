@@ -950,7 +950,11 @@ class MainActivity : ComponentActivity() {
 
         val (useFloatingNavBar) = rememberPreference(UseFloatingNavBarKey, defaultValue = false)
         val floatingNavBarScrollConnection =
-          rememberFloatingTabBarScrollConnection(scrollThreshold = 20.dp)
+          rememberFloatingTabBarScrollConnection(
+            scrollThreshold = 20.dp,
+            inlineBehavior =
+              echo.music.iad1tya.ui.component.floatingtabbar.FloatingTabBarInlineBehavior.Never,
+          )
         val isDefaultNavCollapsed =
           !useFloatingNavBar &&
             !showRail &&

@@ -838,6 +838,17 @@ fun HomeScreen(
       ) {
         // No greeting header: Home opens on its filters, as YouTube Music does, with "Surprise me"
         // as the first of them.
+        // Apple Music style large title.
+        item(key = "home_large_title") {
+          Text(
+            text = "Home",
+            style = MaterialTheme.typography.displaySmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 4.dp),
+          )
+        }
+
         item(key = "home_chips") {
           ChipsRow(
             chips =
