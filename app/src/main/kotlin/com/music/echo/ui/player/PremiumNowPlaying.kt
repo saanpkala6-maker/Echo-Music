@@ -101,12 +101,11 @@ fun PremiumNowPlaying(
     horizontalAlignment = Alignment.CenterHorizontally,
     modifier = modifier.statusBarsPadding().fillMaxWidth().padding(horizontal = 24.dp),
   ) {
-    Spacer(Modifier.height(20.dp))
+    Spacer(Modifier.weight(0.9f))
 
     Box(
       modifier =
-        Modifier.weight(1f, fill = false)
-          .fillMaxWidth()
+        Modifier.fillMaxWidth()
           .aspectRatio(1f)
           .clip(RoundedCornerShape(14.dp))
           .background(textColor.copy(alpha = 0.08f)),
@@ -123,7 +122,7 @@ fun PremiumNowPlaying(
       }
     }
 
-    Spacer(Modifier.height(26.dp))
+    Spacer(Modifier.weight(0.8f))
 
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Column(modifier = Modifier.weight(1f)) {
@@ -216,7 +215,7 @@ fun PremiumNowPlaying(
       )
     }
 
-    Spacer(Modifier.height(18.dp))
+    Spacer(Modifier.weight(0.9f))
 
     Row(
       modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
@@ -249,7 +248,7 @@ fun PremiumNowPlaying(
       }
     }
 
-    Spacer(Modifier.height(22.dp))
+    Spacer(Modifier.weight(1.1f))
 
     Row(
       modifier = Modifier.fillMaxWidth(),
@@ -301,6 +300,6 @@ fun PremiumNowPlaying(
         )
       }
     }
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(4.dp))
   }
 }

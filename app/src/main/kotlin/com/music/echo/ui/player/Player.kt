@@ -1141,8 +1141,9 @@ fun BottomSheetPlayer(
     }
   }
 
+  val premiumSlimQueue = premiumNowPlaying && !isEpisode && !showInlineLyrics
   val dismissedBound =
-    QueuePeekHeight + WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
+    (if (premiumSlimQueue) 16.dp else QueuePeekHeight) + WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
 
   val queueSheetState =
     rememberBottomSheetState(

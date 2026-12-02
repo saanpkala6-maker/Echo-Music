@@ -324,7 +324,10 @@ fun Queue(
     modifier = modifier,
     background = { Box(Modifier.fillMaxSize().background(Color.Unspecified)) },
     collapsedContent = {
-      if (useNewPlayerDesign) {
+      if (hideDuplicateControls) {
+        // SHOR: premium Now Playing has its own bottom row; keep only a slim drag area here.
+        Box(Modifier.fillMaxWidth().height(16.dp))
+      } else if (useNewPlayerDesign) {
 
         Row(
           horizontalArrangement = Arrangement.spacedBy(6.dp),
