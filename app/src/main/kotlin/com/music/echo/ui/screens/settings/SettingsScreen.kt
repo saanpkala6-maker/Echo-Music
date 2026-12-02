@@ -482,7 +482,7 @@ fun SettingsScreen(
 
       // SHOR: the toggles people reach for most, right at the top of Settings.
       val (qsPremium, qsPremiumChange) =
-        rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = false)
+        rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = true)
       val (qsResume, qsResumeChange) =
         rememberPreference(echo.music.iad1tya.constants.PersistentQueueKey, defaultValue = true)
       val (qsStop, qsStopChange) =

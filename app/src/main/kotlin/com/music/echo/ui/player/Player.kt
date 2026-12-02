@@ -312,7 +312,7 @@ fun BottomSheetPlayer(
   val playerConnection = LocalPlayerConnection.current ?: return
 
   val (premiumNowPlaying, _) =
-    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, false)
+    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, true)
   val (useNewPlayerDesign, onUseNewPlayerDesignChange) =
     rememberPreference(UseNewPlayerDesignKey, defaultValue = true)
   val (musicFlowEnabled) = rememberPreference(MusicFlowEnabledKey, defaultValue = true)
@@ -3569,6 +3569,22 @@ fun BottomSheetPlayer(
                   }
                 },
                 onLyrics = { showInlineLyrics = !showInlineLyrics },
+                onQueue = { queueSheetState.expandSoft() },
+                onMore = {
+                  mediaMetadata?.let { mm ->
+                    menuState.show {
+                      PlayerMenu(
+                        mediaMetadata = mm,
+                        navController = navController,
+                        playerBottomSheetState = state,
+                        onShowDetailsDialog = {
+                          mm.id.let { bottomSheetPageState.show { ShowMediaInfo(it) } }
+                        },
+                        onDismiss = menuState::dismiss,
+                      )
+                    }
+                  }
+                },
                 modifier = Modifier.fillMaxSize(),
               )
             } else

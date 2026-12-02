@@ -191,7 +191,7 @@ fun PlayerSettings(
   val (stopMusicOnTaskClear, onStopMusicOnTaskClearChange) =
     rememberPreference(StopMusicOnTaskClearKey, defaultValue = false)
   val (premiumNowPlaying, onPremiumNowPlayingChange) =
-    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = false)
+    rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = true)
   val (lanSyncEnabled, onLanSyncEnabledChange) =
     rememberPreference(echo.music.iad1tya.constants.LanSyncEnabledKey, defaultValue = true)
   val (pauseOnMute, onPauseOnMuteChange) = rememberPreference(PauseOnMute, defaultValue = false)

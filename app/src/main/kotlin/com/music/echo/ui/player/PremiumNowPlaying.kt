@@ -2,6 +2,16 @@ package echo.music.iad1tya.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,8 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -46,9 +55,10 @@ private fun premiumTime(ms: Long): String {
 }
 
 /**
- * SHOR MUSIC premium Now Playing layout. Stateless: all state and actions come in as parameters.
- * Layout idea: big rounded artwork, left-aligned title/artist with a favourite button, thin seek
- * bar, one controls row, a small bottom row and a lyrics card.
+ * SHOR MUSIC premium Now Playing layout, styled after the reference screenshot. Stateless: all
+ * state and actions come in as parameters. Big rounded artwork, left-aligned title and artist with
+ * star and more buttons, thin seek bar with times, large rewind / play / forward, and a small
+ * bottom row (lyrics, shuffle and repeat pill, queue). No volume slider.
  */
 @Composable
 fun PremiumNowPlaying(
@@ -80,23 +90,25 @@ fun PremiumNowPlaying(
   onToggleLike: () -> Unit,
   onShare: () -> Unit,
   modifier: Modifier = Modifier,
+  onMore: () -> Unit = {},
+  onQueue: () -> Unit = {},
   artworkContent: (@Composable () -> Unit)? = null,
 ) {
-  val dim = textColor.copy(alpha = 0.65f)
+  val dim = textColor.copy(alpha = 0.6f)
   val safeDuration = if (durationMs > 0L) durationMs else 0L
+  val chipBg = textColor.copy(alpha = 0.16f)
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
     modifier = modifier.statusBarsPadding().fillMaxWidth().padding(horizontal = 24.dp),
   ) {
-    Spacer(Modifier.height(24.dp))
+    Spacer(Modifier.height(20.dp))
 
     Box(
       modifier =
         Modifier.weight(1f, fill = false)
           .fillMaxWidth()
           .aspectRatio(1f)
-          .shadow(20.dp, RoundedCornerShape(20.dp), clip = false)
-          .clip(RoundedCornerShape(20.dp))
+          .clip(RoundedCornerShape(14.dp))
           .background(textColor.copy(alpha = 0.08f)),
     ) {
       if (artworkContent != null) {
@@ -111,53 +123,90 @@ fun PremiumNowPlaying(
       }
     }
 
-    Spacer(Modifier.height(30.dp))
+    Spacer(Modifier.height(26.dp))
 
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Column(modifier = Modifier.weight(1f)) {
         Text(
           text = title,
           color = textColor,
-          fontSize = 22.sp,
-          fontWeight = FontWeight.Bold,
+          fontSize = 21.sp,
+          fontWeight = FontWeight.SemiBold,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
         Text(
           text = artist,
           color = dim,
-          fontSize = 15.sp,
+          fontSize = 20.sp,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
       }
-      IconButton(onClick = onToggleLike) {
+      Spacer(Modifier.width(12.dp))
+      Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.size(34.dp).clip(CircleShape).background(chipBg).clickable(onClick = onToggleLike),
+      ) {
         Icon(
-          painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
+          painter = painterResource(R.drawable.star),
           contentDescription = null,
           tint = if (liked) accentColor else textColor,
-          modifier = Modifier.size(28.dp),
+          modifier = Modifier.size(18.dp),
+        )
+      }
+      Spacer(Modifier.width(12.dp))
+      Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.size(34.dp).clip(CircleShape).background(chipBg).clickable(onClick = onMore),
+      ) {
+        Icon(
+          painter = painterResource(R.drawable.more_horiz),
+          contentDescription = null,
+          tint = textColor,
+          modifier = Modifier.size(18.dp),
         )
       }
     }
 
-    Slider(
-      value = positionMs.coerceIn(0L, safeDuration).toFloat(),
-      onValueChange = { onSeek(it.toLong()) },
-      onValueChangeFinished = onSeekFinished,
-      valueRange = 0f..(if (safeDuration > 0L) safeDuration.toFloat() else 1f),
-      enabled = safeDuration > 0L,
-      colors =
-        SliderDefaults.colors(
-          thumbColor = accentColor,
-          activeTrackColor = accentColor,
-          inactiveTrackColor = textColor.copy(alpha = 0.2f),
-          disabledThumbColor = accentColor.copy(alpha = 0.4f),
-          disabledActiveTrackColor = accentColor.copy(alpha = 0.4f),
-          disabledInactiveTrackColor = textColor.copy(alpha = 0.2f),
-        ),
-      modifier = Modifier.fillMaxWidth(),
-    )
+    Spacer(Modifier.height(18.dp))
+
+    // Thin seek bar (custom so the track stays slim like the reference).
+    var barWidthPx by remember { mutableIntStateOf(1) }
+    val fraction =
+      if (safeDuration > 0L) (positionMs.coerceIn(0L, safeDuration).toFloat() / safeDuration) else 0f
+    Box(
+      contentAlignment = Alignment.CenterStart,
+      modifier =
+        Modifier.fillMaxWidth()
+          .height(24.dp)
+          .pointerInput(safeDuration) {
+            if (safeDuration > 0L) {
+              detectTapGestures { offset ->
+                onSeek((offset.x / barWidthPx * safeDuration).toLong().coerceIn(0L, safeDuration))
+                onSeekFinished()
+              }
+            }
+          }
+          .pointerInput(safeDuration) {
+            if (safeDuration > 0L) {
+              detectHorizontalDragGestures(
+                onDragEnd = { onSeekFinished() },
+                onDragCancel = { onSeekFinished() },
+              ) { change, _ ->
+                onSeek((change.position.x / barWidthPx * safeDuration).toLong().coerceIn(0L, safeDuration))
+              }
+            }
+          }
+          .onSizeChanged { barWidthPx = it.width.coerceAtLeast(1) },
+    ) {
+      Box(
+        Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(50)).background(textColor.copy(alpha = 0.22f)),
+      )
+      Box(
+        Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(5.dp).clip(RoundedCornerShape(50)).background(textColor.copy(alpha = 0.85f)),
+      )
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       Text(premiumTime(positionMs), color = dim, fontSize = 12.sp)
       Text(
@@ -167,107 +216,88 @@ fun PremiumNowPlaying(
       )
     }
 
-    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.height(18.dp))
 
     Row(
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      IconButton(onClick = onShuffle) {
+      IconButton(onClick = onPrevious, enabled = canSkipPrevious, modifier = Modifier.size(72.dp)) {
         Icon(
-          painter = painterResource(if (shuffleEnabled) R.drawable.shuffle_on else R.drawable.shuffle),
-          contentDescription = null,
-          tint = if (shuffleEnabled) accentColor else textColor,
-        )
-      }
-      IconButton(onClick = onPrevious, enabled = canSkipPrevious, modifier = Modifier.size(52.dp)) {
-        Icon(
-          painter = painterResource(R.drawable.skip_previous),
+          painter = painterResource(R.drawable.fast_forward_solid),
           contentDescription = null,
           tint = if (canSkipPrevious) textColor else dim.copy(alpha = 0.4f),
-          modifier = Modifier.size(34.dp),
+          modifier = Modifier.size(48.dp).graphicsLayer(scaleX = -1f),
         )
       }
-      Box(
-        contentAlignment = Alignment.Center,
-        modifier =
-          Modifier.size(72.dp)
-            .shadow(10.dp, CircleShape)
-            .clip(CircleShape)
-            .background(accentColor)
-            .clickable(onClick = onPlayPause),
-      ) {
+      IconButton(onClick = onPlayPause, modifier = Modifier.size(84.dp)) {
         Icon(
           painter = painterResource(if (isPlaying) R.drawable.pause else R.drawable.play),
           contentDescription = null,
-          tint = onAccentColor,
-          modifier = Modifier.size(36.dp),
+          tint = textColor,
+          modifier = Modifier.size(64.dp),
         )
       }
-      IconButton(onClick = onNext, enabled = canSkipNext, modifier = Modifier.size(52.dp)) {
+      IconButton(onClick = onNext, enabled = canSkipNext, modifier = Modifier.size(72.dp)) {
         Icon(
-          painter = painterResource(R.drawable.skip_next),
+          painter = painterResource(R.drawable.fast_forward_solid),
           contentDescription = null,
           tint = if (canSkipNext) textColor else dim.copy(alpha = 0.4f),
-          modifier = Modifier.size(34.dp),
+          modifier = Modifier.size(48.dp),
         )
       }
-      Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        IconButton(onClick = onSleepTimer) {
-          Icon(
-            painter = painterResource(R.drawable.bedtime),
-            contentDescription = null,
-            tint = if (sleepTimerActive) accentColor else textColor,
-          )
-        }
-        if (sleepTimerActive) {
-          Text(sleepTimerLabel, color = accentColor, fontSize = 10.sp)
-        }
-      }
     }
+
+    Spacer(Modifier.height(22.dp))
 
     Row(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      IconButton(onClick = onRepeat) {
+      IconButton(onClick = onLyrics) {
         Icon(
-          painter =
-            painterResource(
-              when (repeatMode) {
-                Player.REPEAT_MODE_ONE -> R.drawable.repeat_one_on
-                Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
-                else -> R.drawable.repeat
-              },
-            ),
+          painter = painterResource(R.drawable.lyrics),
           contentDescription = null,
-          tint = if (repeatMode == Player.REPEAT_MODE_OFF) textColor.copy(alpha = 0.85f) else accentColor,
+          tint = dim,
+          modifier = Modifier.size(24.dp),
         )
       }
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier =
-          Modifier.clip(RoundedCornerShape(50))
-            .background(textColor.copy(alpha = 0.16f))
-            .clickable(onClick = onLyrics)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(chipBg).padding(horizontal = 6.dp),
       ) {
-        Icon(
-          painter = painterResource(R.drawable.lyrics),
-          contentDescription = null,
-          tint = textColor,
-          modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.size(8.dp))
-        Text("Lyrics", color = textColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        IconButton(onClick = onShuffle) {
+          Icon(
+            painter = painterResource(if (shuffleEnabled) R.drawable.shuffle_on else R.drawable.shuffle),
+            contentDescription = null,
+            tint = if (shuffleEnabled) accentColor else textColor,
+            modifier = Modifier.size(22.dp),
+          )
+        }
+        IconButton(onClick = onRepeat) {
+          Icon(
+            painter =
+              painterResource(
+                when (repeatMode) {
+                  Player.REPEAT_MODE_ONE -> R.drawable.repeat_one_on
+                  Player.REPEAT_MODE_ALL -> R.drawable.repeat_on
+                  else -> R.drawable.repeat
+                },
+              ),
+            contentDescription = null,
+            tint = if (repeatMode == Player.REPEAT_MODE_OFF) textColor else accentColor,
+            modifier = Modifier.size(22.dp),
+          )
+        }
       }
-      IconButton(onClick = onShare) {
+      IconButton(onClick = onQueue) {
         Icon(
-          painter = painterResource(R.drawable.share),
+          painter = painterResource(R.drawable.list),
           contentDescription = null,
-          tint = textColor.copy(alpha = 0.85f),
+          tint = dim,
+          modifier = Modifier.size(24.dp),
         )
       }
     }
