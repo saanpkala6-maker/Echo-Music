@@ -1370,7 +1370,11 @@ class MainActivity : ComponentActivity() {
                       )
                     },
                     actions = {
-                      IconButton(onClick = { showSettingDialoge = true }) {
+                      IconButton(
+                        onClick = {
+                          navController.navigate("settings") { launchSingleTop = true }
+                        },
+                      ) {
                         val profileRingTransition =
                           rememberInfiniteTransition(label = "TopBarProfileRing")
                         val profileRingAngle by

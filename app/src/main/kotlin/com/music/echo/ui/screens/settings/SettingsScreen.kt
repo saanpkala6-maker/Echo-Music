@@ -479,6 +479,37 @@ fun SettingsScreen(
     } else {
       Spacer(modifier = Modifier.height(16.dp))
 
+      // SHOR: the toggles people reach for most, right at the top of Settings.
+      val (qsPremium, qsPremiumChange) =
+        rememberPreference(echo.music.iad1tya.constants.PremiumNowPlayingKey, defaultValue = false)
+      val (qsResume, qsResumeChange) =
+        rememberPreference(echo.music.iad1tya.constants.PersistentQueueKey, defaultValue = true)
+      val (qsStop, qsStopChange) =
+        rememberPreference(echo.music.iad1tya.constants.StopMusicOnTaskClearKey, defaultValue = false)
+      val (qsSilence, qsSilenceChange) =
+        rememberPreference(echo.music.iad1tya.constants.SkipSilenceKey, defaultValue = false)
+      val quickItems =
+        listOf(
+          Triple(R.drawable.palette, "Premium Now Playing", qsPremium to qsPremiumChange),
+          Triple(R.drawable.queue_music, stringResource(R.string.persistent_queue), qsResume to qsResumeChange),
+          Triple(R.drawable.swipe_vertical, stringResource(R.string.stop_music_on_task_clear), qsStop to qsStopChange),
+          Triple(R.drawable.shuffle, stringResource(R.string.skip_silence), qsSilence to qsSilenceChange),
+        )
+      Material3SettingsGroup(
+        scrollState = scrollState,
+        title = "Quick settings",
+        items =
+          quickItems.map { (iconRes, label, state) ->
+            Material3SettingsItem(
+              icon = painterResource(iconRes),
+              title = { Text(label) },
+              trailingContent = { Switch(checked = state.first, onCheckedChange = state.second) },
+              onClick = { state.second(!state.first) },
+            )
+          },
+      )
+      Spacer(modifier = Modifier.height(16.dp))
+
       // Let's just create groups manually using itemsList which preserves order
       val accountGroup = itemsList.take(1) // Account
       val listeningSummaryGroup = emptyList<Material3SettingsItem>()
