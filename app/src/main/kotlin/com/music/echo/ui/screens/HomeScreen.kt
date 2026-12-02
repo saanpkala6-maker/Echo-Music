@@ -771,13 +771,39 @@ fun HomeScreen(
       // As on YouTube Music, its first sections ("Listen again", "Quick picks", ...) come right
       // after the shortcuts; the personal sections follow, then the rest of YouTube Music's, which
       // keep loading as you scroll.
+      // SHOR order: cards on top, speed dial, song suggestions, artists, albums, then the rest.
+      // kind: 1 = mostly songs, 2 = mostly artists, 3 = mostly albums, 0 = anything else.
+      fun kindOf(items: List<YTItem>?): Int {
+        if (items.isNullOrEmpty()) return 0
+        val songs = items.count { it is SongItem }
+        val artists = items.count { it is ArtistItem }
+        val albums = items.count { it is AlbumItem }
+        return when {
+          songs >= artists && songs >= albums && songs > 0 -> 1
+          artists >= albums && artists > 0 -> 2
+          albums > 0 -> 3
+          else -> 0
+        }
+      }
+      fun rankFor(kind: Int, index: Int): Int =
+        when (kind) {
+          1 -> 15000 - index
+          2 -> 12000 - index
+          3 -> 9000 - index
+          else -> 1000 - index
+        }
       list.sortedByDescending { section ->
         when (section) {
           HomeSection.HeroCarousel -> 20000
           HomeSection.Shortcuts -> 19000
+          HomeSection.ForgottenFavorites -> 14000
           is HomeSection.HomePageSection ->
-            if (section.index < HomeLeadingYouTubeSections) 10000 - section.index
-            else -section.index
+            rankFor(kindOf(homePage?.sections?.getOrNull(section.index)?.items), section.index)
+          is HomeSection.SimilarRecommendation ->
+            rankFor(
+              kindOf(similarRecommendations?.getOrNull(section.index)?.items),
+              section.index,
+            )
           else -> 1000 + (middleOrder[section] ?: 0)
         }
       }

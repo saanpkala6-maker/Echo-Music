@@ -1290,7 +1290,7 @@ class MainActivity : ComponentActivity() {
                 else Color(liquidGlassTextColorInt),
               playerEnabled = false,
               miniPlayerEnabled = true,
-              navBarEnabled = false,
+              navBarEnabled = true,
             )
           }
 
@@ -1370,30 +1370,6 @@ class MainActivity : ComponentActivity() {
                       )
                     },
                     actions = {
-                      if (showHistoryButton) {
-                        IconButton(onClick = { navController.navigate("history") }) {
-                          Icon(
-                            painter = painterResource(R.drawable.music_history),
-                            contentDescription = stringResource(R.string.history),
-                          )
-                        }
-                      }
-                      IconButton(onClick = { navController.navigate("stats") }) {
-                        Icon(
-                          painter = painterResource(R.drawable.stats),
-                          contentDescription = stringResource(R.string.stats),
-                        )
-                      }
-                      if (listenTogetherInTopBar) {
-                        IconButton(
-                          onClick = { navController.navigate("listen_together_from_topbar") },
-                        ) {
-                          Icon(
-                            painter = painterResource(R.drawable.group_outlined),
-                            contentDescription = stringResource(R.string.together),
-                          )
-                        }
-                      }
                       IconButton(onClick = { showSettingDialoge = true }) {
                         val profileRingTransition =
                           rememberInfiniteTransition(label = "TopBarProfileRing")
@@ -1451,7 +1427,7 @@ class MainActivity : ComponentActivity() {
                             )
                           } else {
                             Icon(
-                              painter = painterResource(R.drawable.settings),
+                              painter = painterResource(R.drawable.person),
                               contentDescription = stringResource(R.string.account),
                               modifier = Modifier.size(18.dp),
                               tint = MaterialTheme.colorScheme.onSurface,
@@ -1620,14 +1596,6 @@ class MainActivity : ComponentActivity() {
                         shuffleContentDescription = stringResource(R.string.shuffle),
                         onMusicRecognitionClick = onMusicRecognitionClick,
                         musicRecognitionContentDescription = stringResource(R.string.recognition),
-                        onAiHubClick = {
-                          navController.navigate("settings/ai") { launchSingleTop = true }
-                        },
-                        aiHubIconRes = R.drawable.ai_pfp,
-                        aiHubContentDescription = stringResource(R.string.ai_lyrics_translation),
-                        onWrappedClick = {
-                          navController.navigate("wrapped") { launchSingleTop = true }
-                        },
                         onSearchLongClick = onRailSearchLongClick,
                         isCollapsed =
                           isDefaultNavCollapsed &&

@@ -141,66 +141,21 @@ fun SettingDialoge(
             )
             add(
               Material3SettingsItem(
-                title = {
-                  Text(androidx.compose.ui.res.stringResource(R.string.ai_lyrics_translation))
-                },
-                description = {
-                  Text(androidx.compose.ui.res.stringResource(R.string.setting_desc_ai))
-                },
-                customIcon = {
-                  Text(
-                    text = "Ai",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-                  )
-                },
+                title = { Text(androidx.compose.ui.res.stringResource(R.string.history)) },
+                icon = painterResource(R.drawable.music_history),
                 onClick = {
                   onDismissRequest()
-                  onNavigate("settings/ai")
+                  onNavigate("history")
                 },
               ),
             )
             add(
               Material3SettingsItem(
-                title = { Text("Extensions") },
-                description = { Text("Manage third-party content plugins") },
-                icon =
-                  androidx.compose.ui.res.painterResource(echo.music.iad1tya.R.drawable.extension),
+                title = { Text(androidx.compose.ui.res.stringResource(R.string.stats)) },
+                icon = painterResource(R.drawable.stats),
                 onClick = {
                   onDismissRequest()
-                  onNavigate("settings/extensions")
-                },
-              ),
-            )
-            add(
-              Material3SettingsItem(
-                title = {
-                  Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Echo Wrapped")
-                    Spacer(Modifier.width(8.dp))
-                    Surface(
-                      color = MaterialTheme.colorScheme.primaryContainer,
-                      shape = RoundedCornerShape(6.dp),
-                    ) {
-                      Text(
-                        text = "2026",
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                        style =
-                          MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp,
-                          ),
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                      )
-                    }
-                  }
-                },
-                description = { Text("Your year in sound & personal music recap") },
-                icon = painterResource(R.drawable.ic_echo_wrapped),
-                onClick = {
-                  onDismissRequest()
-                  onNavigate("wrapped")
+                  onNavigate("stats")
                 },
               ),
             )
