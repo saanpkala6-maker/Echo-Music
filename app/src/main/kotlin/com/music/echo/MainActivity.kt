@@ -1370,6 +1370,20 @@ class MainActivity : ComponentActivity() {
                       )
                     },
                     actions = {
+                      if (showHistoryButton) {
+                        IconButton(onClick = { navController.navigate("history") }) {
+                          Icon(
+                            painter = painterResource(R.drawable.music_history),
+                            contentDescription = stringResource(R.string.history),
+                          )
+                        }
+                      }
+                      IconButton(onClick = { navController.navigate("stats") }) {
+                        Icon(
+                          painter = painterResource(R.drawable.stats),
+                          contentDescription = stringResource(R.string.stats),
+                        )
+                      }
                       IconButton(
                         onClick = {
                           navController.navigate("settings") { launchSingleTop = true }
