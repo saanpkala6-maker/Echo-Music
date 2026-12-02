@@ -111,7 +111,7 @@ fun PlayerSyncedLyricsView(
       modifier
         .fillMaxWidth()
         .padding(horizontal = echo.music.iad1tya.constants.PlayerHorizontalPadding),
-    contentAlignment = Alignment.CenterStart,
+    contentAlignment = Alignment.Center,
   ) {
     if (currentLyrics == null) {
       // Loading skeleton
@@ -161,7 +161,7 @@ fun PlayerSyncedLyricsView(
           color = Color.White,
           fontSize = 18.sp,
           fontWeight = FontWeight.Bold,
-          textAlign = TextAlign.Left,
+          textAlign = TextAlign.Center,
           modifier = Modifier.fillMaxWidth(),
         )
       }

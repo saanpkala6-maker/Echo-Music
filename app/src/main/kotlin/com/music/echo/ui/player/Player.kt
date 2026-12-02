@@ -961,7 +961,7 @@ fun BottomSheetPlayer(
 
   val (sideButtonContainerColor, sideButtonContentColor) =
     when (playerButtonsStyle) {
-      PlayerButtonsStyle.DEFAULT -> Pair(Color.White.copy(alpha = 0.2f), Color.White)
+      PlayerButtonsStyle.DEFAULT -> Pair(Color.Transparent, Color.White)
       PlayerButtonsStyle.PRIMARY ->
         Pair(
           MaterialTheme.colorScheme.primaryContainer,
@@ -2958,6 +2958,7 @@ fun BottomSheetPlayer(
                   IconButtonDefaults.filledIconButtonColors(
                     containerColor = sideButtonContainerColor,
                     contentColor = sideButtonContentColor,
+                    disabledContainerColor = Color.Transparent,
                   ),
                 modifier =
                   Modifier.size(mainButtonSize).graphicsLayer {
@@ -2968,7 +2969,7 @@ fun BottomSheetPlayer(
                 Icon(
                   painter = painterResource(R.drawable.skip_previous),
                   contentDescription = null,
-                  modifier = Modifier.size(if (showSeekButtons) 28.dp else 36.dp),
+                  modifier = Modifier.size(if (showSeekButtons) 28.dp else 44.dp),
                 )
               }
 
@@ -3044,8 +3045,13 @@ fun BottomSheetPlayer(
                 interactionSource = playPauseInteractionSource,
                 colors =
                   IconButtonDefaults.filledIconButtonColors(
-                    containerColor = textButtonColor,
-                    contentColor = iconButtonColor,
+                    containerColor =
+                      if (playerButtonsStyle == PlayerButtonsStyle.DEFAULT) Color.Transparent
+                      else textButtonColor,
+                    contentColor =
+                      if (playerButtonsStyle == PlayerButtonsStyle.DEFAULT) Color.White
+                      else iconButtonColor,
+                    disabledContainerColor = Color.Transparent,
                   ),
                 modifier =
                   Modifier.size(mainButtonSize).graphicsLayer {
@@ -3074,7 +3080,7 @@ fun BottomSheetPlayer(
                         if (effectiveIsPlaying) stringResource(R.string.pause)
                         else stringResource(R.string.play)
                       },
-                    modifier = Modifier.size(if (showSeekButtons) 30.dp else 38.dp),
+                    modifier = Modifier.size(if (showSeekButtons) 32.dp else 52.dp),
                   )
                 }
               }
@@ -3115,6 +3121,7 @@ fun BottomSheetPlayer(
                   IconButtonDefaults.filledIconButtonColors(
                     containerColor = sideButtonContainerColor,
                     contentColor = sideButtonContentColor,
+                    disabledContainerColor = Color.Transparent,
                   ),
                 modifier =
                   Modifier.size(mainButtonSize).graphicsLayer {
@@ -3125,7 +3132,7 @@ fun BottomSheetPlayer(
                 Icon(
                   painter = painterResource(R.drawable.skip_next),
                   contentDescription = null,
-                  modifier = Modifier.size(if (showSeekButtons) 28.dp else 36.dp),
+                  modifier = Modifier.size(if (showSeekButtons) 28.dp else 44.dp),
                 )
               }
             }
@@ -3591,16 +3598,19 @@ fun BottomSheetPlayer(
           }
 
           val premiumActive = premiumNowPlaying && !isEpisode && !showInlineLyrics && mediaMetadata != null
+
+          if (!premiumActive) {
+            mediaMetadata?.let { controlsContent(it) }
+          }
+
+          // SHOR: the live lyrics line sits under the controls, centred, instead of squeezed
+          // between the artwork and the title.
           if (!premiumActive && showLyricsOnPlayer && !showInlineLyrics && !isEpisode) {
             PlayerSyncedLyricsView(
               mediaMetadata = mediaMetadata,
               positionProvider = { effectivePosition },
-              modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+              modifier = Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 4.dp),
             )
-          }
-
-          if (!premiumActive) {
-            mediaMetadata?.let { controlsContent(it) }
           }
 
           Spacer(Modifier.height(if (premiumActive) 8.dp else if (useNewPlayerDesign) 30.dp else 8.dp))
