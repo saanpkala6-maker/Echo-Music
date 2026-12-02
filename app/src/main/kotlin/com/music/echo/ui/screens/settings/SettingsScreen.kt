@@ -43,6 +43,7 @@ import echo.music.iad1tya.ui.component.Material3SettingsGroup
 import echo.music.iad1tya.ui.component.Material3SettingsItem
 import echo.music.iad1tya.ui.screens.Screens
 import echo.music.iad1tya.ui.utils.backToMain
+import echo.music.iad1tya.utils.rememberPreference
 
 /** SHOR: extra/AI settings entries are hidden (code kept). Flip to true to bring them back. */
 internal const val SHOW_EXTRA_SETTINGS = false
